@@ -9,25 +9,26 @@ output: html_document
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
-## R Markdown
+# Introduction
+This project explores basic temporal patterns in long-term behavioural logs using the publicly available **A Decade of Tasks** dataset by Renzo Borgatti. The aim is to visualise whether simple regularities—such as when tasks are performed—can act as a rough behavioural proxy for self-regulation (e.g., consistency vs irregularity).
 
-This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+Self-regulation and inhibitory control are central themes in cognitive neuroscience. Although this dataset does not directly measure inhibition, temporal organisation of daily activities can provide indirect behavioural markers of routine, structure, and stability.
 
-When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+---
+# Data Origins
+The data used in this project come from the public dataset *A Decade of Tasks* by Renzo Borgatti.  
+It consists of timestamped behavioural logs collected over approximately ten years, where each entry corresponds to a task performed by the author.
+- **Source**: Public domain dataset by Renzo Borgatti  
+- **Format**: CSV  
+- **Included in repository**: Yes (`data_raw/renzo_tasks.csv`)
 
-```{r cars}
-summary(cars)
-```
+Below we display the first few rows of the raw dataset.
+```r
+library(tidyverse)
+library(lubridate)
+tasks_raw <- read_csv("data_raw/renzo_tasks.csv")
+head(tasks_raw)
 
-## Including Plots
-
-You can also embed plots, for example:
-
-```{r pressure, echo=FALSE}
-plot(pressure)
-```
-
-Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
 # Reproducibility
 sessionInfo()
 # Packages used:
